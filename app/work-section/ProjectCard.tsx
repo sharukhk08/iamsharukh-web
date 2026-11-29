@@ -20,16 +20,7 @@ const ProjectCard = ({
 }: ProjectProps) => {
   return (
     <motion.div
-      style={
-        {
-          backgroundColor: '#1b1d23',
-          backgroundSize: 'cover',
-          backgroundRepeat: 'no-repeat',
-          backgroundPosition: 'center center',
-          position: 'relative',
-        } as React.CSSProperties
-      }
-      className={`relative z-10 min-h-[550px]  w-full items-stretch justify-center overflow-hidden rounded-3xl bg-center py-0 sm:h-[700px] sm:w-[100%] md:h-[650px] md:w-[100%] lg:h-[500px]`}
+      className={`relative z-10 border border-fg/10 bg-secondary min-h-[550px]  w-full items-stretch justify-center overflow-hidden rounded-3xl bg-center py-0 sm:h-[700px] sm:w-[100%] md:h-[650px] md:w-[100%] lg:h-[500px]`}
       initial="initial"
       animate="animate"
     >
@@ -42,7 +33,7 @@ const ProjectCard = ({
         }`}
       />
       <div
-        className={`absolute top-0 text-primary ${
+        className={`absolute top-0 text-onfg ${
           id % 2 === 0 ? 'left-0 ml-4 lg:ml-14' : 'right-0 mr-8 lg:mr-14'
         } mt-6 flex  items-center justify-center gap-4 lg:mt-10`}
       >
@@ -56,7 +47,7 @@ const ProjectCard = ({
           >
             <FontAwesomeIcon
               icon={faGithub}
-              className="w-4 sm:w-[20px] rounded-full bg-white p-4 sm:p-5 text-[20px] md:w-[25px] md:text-[24px] lg:w-[30px] lg:text-[28px]"
+              className="w-4 sm:w-[20px] rounded-full bg-fg p-4 sm:p-5 text-[20px] md:w-[25px] md:text-[24px] lg:w-[30px] lg:text-[28px]"
               data-blobity
               data-blobity-radius="38"
               data-blobity-offset-x="4"
@@ -74,7 +65,7 @@ const ProjectCard = ({
           >
             <FontAwesomeIcon
               icon={faLink}
-              className="w-4 sm:w-[20px] rounded-full bg-white p-4 sm:p-5 text-[20px] md:w-[25px] md:text-[24px] lg:w-[30px] lg:text-[28px]"
+              className="w-4 sm:w-[20px] rounded-full bg-fg p-4 sm:p-5 text-[20px] md:w-[25px] md:text-[24px] lg:w-[30px] lg:text-[28px]"
               data-blobity
               data-blobity-radius="38"
               data-blobity-offset-x="4"
@@ -84,13 +75,13 @@ const ProjectCard = ({
           </Link>
         )}
         {!available && (
-          <div className="rounded-xl bg-white px-4 py-2 md:px-5 md:py-3 lg:px-6 lg:py-4">
+          <div className="rounded-xl bg-fg text-onfg px-4 py-2 md:px-5 md:py-3 lg:px-6 lg:py-4">
             <h3 className="text-[16px] md:text-[18px] lg:text-[20px]">Coming soon</h3>
           </div>
         )}
       </div>
       <div
-        className={`absolute text-white  ${
+        className={`absolute text-fg  ${
           !(id % 2 === 0)
             ? 'right-0 top-28 sm:top-32 mr-0 ml-5 sm:ml-10 md:right-0 md:ml-0 lg:right-0 lg:top-60  lg:mr-4'
             : 'left-5 sm:left-10 top-28 sm:top-32 ml-0 md:mr-12 lg:top-52 lg:ml-4'
@@ -99,7 +90,7 @@ const ProjectCard = ({
         <AnimatedTitle
           text={name}
           className={
-            'max-w-[90%] text-[30px] sm:text-[40px] leading-none text-white md:text-[44px] md:leading-none lg:max-w-[450px] lg:text-[48px] lg:leading-none'
+            'max-w-[90%] text-[30px] sm:text-[40px] leading-none text-fg md:text-[44px] md:leading-none lg:max-w-[450px] lg:text-[48px] lg:leading-none'
           }
           wordSpace={'mr-[0.25em]'}
           charSpace={'-mr-[0.01em]'}
@@ -107,7 +98,7 @@ const ProjectCard = ({
         <AnimatedBody
           text={description}
           className={
-            'mt-4 w-[90%] max-w-[457px] text-[16px] font-semibold text-[#95979D] '
+            'mt-4 w-[90%] max-w-[457px] text-[16px] font-semibold text-muted '
           }
         />
         <div className="mt-9 flex gap-1 sm:gap-4">

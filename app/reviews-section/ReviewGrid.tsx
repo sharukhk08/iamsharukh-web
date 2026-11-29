@@ -1,66 +1,67 @@
 import ReviewCard from './ReviewCard'
 import { reviewDetails } from './reviewDetails'
-import AnimatedWords2 from '../animations/AnimatedWords2'
 import { monaSans } from '../fonts/monaSans'
-import AnimatedBody from '../animations/AnimatedBody'
-import { motion } from 'framer-motion'
 import hireMe from '../../public/hiremeoncontra-dark.webp'
 import Image from 'next/image'
 
+// Bento layout: the first review is a large featured quote (2 x 2 on desktop),
+// the rest are smaller cards. Two wide cards close the grid so no cell is empty
+// with the current 7 reviews; extra reviews fall back to single cells.
+const SPANS = [
+  'sm:col-span-2 lg:col-span-2 lg:row-span-2',
+  '',
+  '',
+  '',
+  'lg:col-span-2',
+  'lg:col-span-2',
+  '',
+]
+
 const Reviews = () => {
   return (
-    <section className="z-10 flex w-full flex-col items-center justify-center overflow-hidden bg-primary bg-cover bg-center pt-20 md:pb-16 lg:pb-24">
-      <div
-        className={`relative mb-16 flex w-full flex-col items-center justify-center gap-10  text-[#e4ded7] sm:items-center lg:max-w-[1440px]`}
-      >
-        <AnimatedWords2
-          title={'Testimonials'}
-          style={`flex max-w-[500px] flex-col items-start text-left pr-5 ${monaSans.className} font-extrabold uppercase leading-[0.9em] text-[#e4ded7] sm:max-w-full sm:flex-row sm:items-center sm:justify-center sm:text-center lg:text-center text-[clamp(70px,14vw,155.04px)]`}
-        />
-        <AnimatedBody
-          text="Real Stories from Clients and Collaborators Who Have Experienced My Work Firsthand"
-          className="w-[90%] text-center text-[14px] font-semibold uppercase sm:w-[500px] md:w-[550px] md:text-[16px]"
-        />
+    <section className="relative z-10 w-full bg-primary py-20 text-fg md:py-32">
+      <div className="mx-auto w-[90%] lg:max-w-[1440px]">
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div>
+            <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.18em] text-muted">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+              Kind words
+            </p>
+            <h2
+              className={`${monaSans.className} mt-4 max-w-[760px] text-[34px] font-medium leading-[1.05] tracking-tight md:text-[56px]`}
+            >
+              Testimonials
+            </h2>
+            <p className="mt-5 max-w-[560px] text-[16px] leading-relaxed text-fg-soft md:text-[18px]">
+              Real stories from clients and collaborators who have experienced my work firsthand.
+            </p>
+          </div>
+          <a
+            href="https://contra.com/iamsharukh"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block w-fit shrink-0 rounded-full transition-transform duration-300 hover:-translate-y-1"
+          >
+            <Image src={hireMe} alt="Hire me on Contra" className="h-auto w-[230px]" />
+          </a>
+        </div>
+
+        <ul className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 md:mt-16">
+          {reviewDetails.map((review, index) => (
+            <li key={index} className={SPANS[index] ?? ''}>
+              <ReviewCard
+                name={review.name}
+                role={review.role}
+                company={review.company}
+                profileImg={review.profileImg}
+                testimonial={review.testimonial}
+                index={index}
+                featured={index === 0}
+              />
+            </li>
+          ))}
+        </ul>
       </div>
-      <motion.div className="grid w-[90%] max-w-[1345px] grid-cols-1 grid-rows-6 place-content-center place-items-center gap-x-6 gap-y-6 sm:grid-cols-2  sm:grid-rows-3 lg:grid-cols-3 lg:grid-rows-1">
-        {reviewDetails.map((review, index) => {
-          return (
-            <ReviewCard
-              key={index}
-              name={review.name}
-              role={review.role}
-              company={review.company}
-              profileImg={review.profileImg}
-              testimonial={review.testimonial}
-              index={index}
-            />
-          )
-        })}
-      </motion.div>
-
-      <motion.a
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{
-          opacity: 1,
-          y: 0,
-          transition: {
-            duration: 0.7,
-            delay: 0.1,
-            ease: [0.44, 0, 0.22, 0.99],
-          },
-        }}
-        viewport={{
-          amount: 'some',
-          once: true,
-        }}
-        href="https://contra.com/iamsharukh"
-        target="_blank"
-        className="mt-10 mb-5 sm:mb-0 sm:mt-20"
-      >
-        <Image src={hireMe} alt={'hire me'} className="w-full" />
-      </motion.a>
-
-  
     </section>
   )
 }

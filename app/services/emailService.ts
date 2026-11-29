@@ -23,4 +23,10 @@ export const sendEnquiry = async (data: EnquiryData): Promise<void> => {
     body: JSON.stringify(data),
   });
   if (!response.ok) throw new Error(`Enquiry failed with ${response.status}`);
+
+  // Tell Google Analytics a lead was submitted. Only the audience type is sent,
+  // never the visitor's name, email or phone.
+  if (typeof window !== "undefined" && typeof window.gtag === "function") {
+    window.gtag("event", "generate_lead", { audience: data.audience });
+  }
 };

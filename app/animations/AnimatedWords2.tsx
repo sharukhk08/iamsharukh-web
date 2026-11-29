@@ -35,7 +35,7 @@ const AnimatedWords2: React.FC<AnimatedWords2Props> = ({ title, style }) => {
       y: 0,
       transition: {
         // delay: 1,
-        ease: [0.2, 0.65, 0.3, 0.9],
+        ease: [0.2, 0.65, 0.3, 0.9] as const,
         duration: 0.8,
       },
     },

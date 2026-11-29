@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
+import { themeColor } from '../../utils/themeColor'
 
 // A grid of dots that swell and brighten near the pointer and ripple gently on
 // their own, so it also moves on touch screens. Decorative only: pauses
@@ -30,7 +31,7 @@ export default function DotGrid({
 
     const draw = (seconds: number) => {
       ctx.clearRect(0, 0, width, height)
-      ctx.fillStyle = '#e4ded7'
+      ctx.fillStyle = themeColor()
       const cols = Math.ceil(width / gap) + 1
       const rows = Math.ceil(height / gap) + 1
       for (let gy = 0; gy < rows; gy++) {

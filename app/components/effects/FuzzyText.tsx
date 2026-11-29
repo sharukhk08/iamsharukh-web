@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
+import { themeColor } from '../../utils/themeColor'
 
 // Text that vibrates like a bad signal: each pixel row is shifted sideways by a
 // random amount every frame. The shake gets stronger while the pointer is over it.
@@ -56,7 +57,7 @@ export default function FuzzyText({
       const sctx = source.getContext('2d')
       if (!sctx) return
       sctx.font = font
-      sctx.fillStyle = '#e4ded7'
+      sctx.fillStyle = themeColor()
       sctx.textBaseline = 'middle'
       sctx.fillText(text, pad, height / 2)
 

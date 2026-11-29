@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/blog'),
     ...getPosts().map((post) => page(`/blog/${post.slug}`, post.date)),
     page('/about'),
+    page('/resume'),
     page('/contact'),
     page('/links'),
     page('/privacy'),

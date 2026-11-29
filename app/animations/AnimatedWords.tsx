@@ -36,7 +36,7 @@ const AnimatedWords: React.FC<AnimatedWordsProps> = ({ title, style }) => {
       y: 0,
       transition: {
         delay: 6,
-        ease: [0.2, 0.65, 0.3, 0.9],
+        ease: [0.2, 0.65, 0.3, 0.9] as const,
         duration: 1,
       },
     },
@@ -58,7 +58,7 @@ const AnimatedWords: React.FC<AnimatedWordsProps> = ({ title, style }) => {
       </span>
       <motion.span
         ref={ref}
-        className="flex max-w-[500px] flex-col overflow-hidden  text-center text-[96px] font-extrabold  leading-[0.8em] text-[#e4ded7] sm:text-[120px] sm:leading-[0.85em] md:max-w-[900px] md:text-[155.5px] lg:text-[215px]"
+        className="flex max-w-[500px] flex-col overflow-hidden  text-center text-[96px] font-extrabold  leading-[0.8em] text-fg sm:text-[120px] sm:leading-[0.85em] md:max-w-[900px] md:text-[155.5px] lg:text-[215px]"
       >
         {title.split(" ").map((word, index) => (
           <motion.div

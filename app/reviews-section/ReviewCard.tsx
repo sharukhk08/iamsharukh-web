@@ -1,69 +1,63 @@
 import { reviewProps } from './reviewDetails'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
 import Image from 'next/image'
-import Link from 'next/link'
-import '../globals.css'
-import profile from '../../public/samuel.avif'
-import slash from '../../public/review-slash.svg'
-import { motion } from 'framer-motion'
+import { Quote } from 'lucide-react'
+import Reveal from '../components/Reveal'
+import { monaSans } from '../fonts/monaSans'
 
-const BlogCard = ({
+type ReviewCardProps = reviewProps & {
+  // The large quote that leads the bento grid.
+  featured?: boolean
+}
+
+const ReviewCard = ({
   name,
   role,
   company,
   profileImg,
   testimonial,
   index,
-}: reviewProps) => {
+  featured = false,
+}: ReviewCardProps) => {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      whileInView={{
-        opacity: 1,
-        y: 0,
-        transition: {
-          duration: 0.7,
-          delay: 0.1 * index,
-          ease: [0.44, 0, 0.22, 0.99],
-        },
-      }}
-      viewport={{
-        amount: 'some',
-        once: true,
-      }}
-      className="relative flex h-[473px] w-[100%] flex-col items-start justify-between rounded-[23px] border-[3px] border-secondary bg-transparent p-[28px] sm:h-[450px] sm:items-center sm:justify-start lg:h-[393px] lg:max-w-[438px] "
-    >
-      <Image
-        src={slash}
-        alt=""
-        aria-hidden="true"
-        className="absolute top-[34px] left-[28px] w-[51px]"
-      />
+    // Reveal animates the wrapper, so the card's own hover lift is not overridden.
+    <Reveal delay={(index % 3) * 80} className="h-full">
+      <figure
+        className={`card-lift flex h-full flex-col rounded-3xl border border-fg/10 bg-secondary ${
+          featured ? 'gap-8 p-8 md:p-12' : 'gap-6 p-7 md:p-8'
+        }`}
+      >
+        <Quote size={featured ? 44 : 28} aria-hidden="true" className="shrink-0 text-accent" />
 
-      <p className="mt-10 text-[18px] font-[500] leading-relaxed tracking-wide text-[#e4ded7]">
-        {testimonial}
-      </p>
+        <blockquote
+          className={
+            featured
+              ? `${monaSans.className} text-[22px] font-medium leading-[1.3] tracking-tight text-fg md:text-[32px]`
+              : 'text-[16px] leading-relaxed text-fg md:text-[17px]'
+          }
+        >
+          {testimonial}
+        </blockquote>
 
-      <div className="flex gap-3 sm:absolute sm:bottom-[28px] sm:left-[28px]">
-        <Image
-          src={profileImg}
-          alt={`${name}, ${role} at ${company}`}
-          width={82}
-          height={82}
-          className="h-[41px] w-[41px] rounded-full bg-contain bg-center object-cover grayscale"
-        />
-        <div className="flex flex-col gap-1 pr-7">
-          <h3 className="w-[176px] text-[23px] font-bold uppercase leading-[20.7px] tracking-[-0.46056px] text-[#e4ded7]">
-            {name}
-          </h3>
-          <p className="text-sm font-[500] leading-[16px] text-[#95979D]">
-            {role} @ {company}
-          </p>
-        </div>
-      </div>
-    </motion.div>
+        <figcaption className="mt-auto flex items-center gap-3 border-t border-fg/10 pt-5">
+          <Image
+            src={profileImg}
+            alt={`${name}, ${role} at ${company}`}
+            width={featured ? 112 : 88}
+            height={featured ? 112 : 88}
+            className={`shrink-0 rounded-full object-cover ${featured ? 'h-14 w-14' : 'h-11 w-11'}`}
+          />
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <h3 className={`font-semibold leading-tight text-fg ${featured ? 'text-[18px]' : 'text-[16px]'}`}>
+              {name}
+            </h3>
+            <p className="text-[14px] leading-snug text-muted">
+              {role} @ {company}
+            </p>
+          </div>
+        </figcaption>
+      </figure>
+    </Reveal>
   )
 }
 
-export default BlogCard
+export default ReviewCard

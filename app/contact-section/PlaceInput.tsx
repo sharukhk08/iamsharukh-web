@@ -84,7 +84,7 @@ export default function PlaceInput({
         <ul
           id={`${id}-list`}
           role="listbox"
-          className="absolute left-0 right-0 top-full z-20 mt-1 max-h-60 overflow-auto rounded-xl border border-gray-600 bg-[#1b1d23] py-1 shadow-xl"
+          className="absolute left-0 right-0 top-full z-20 mt-2 max-h-60 overflow-auto rounded-2xl border border-fg/15 bg-secondary py-1 shadow-xl"
         >
           {matches.map((place, index) => (
             <li
@@ -98,8 +98,8 @@ export default function PlaceInput({
                 choose(place)
               }}
               onMouseEnter={() => setActive(index)}
-              className={`cursor-pointer px-3 py-2 text-[15px] ${
-                index === active ? 'bg-[#e4ded7]/15' : ''
+              className={`cursor-pointer px-4 py-2 text-[15px] ${
+                index === active ? 'bg-accent/15 text-fg' : ''
               }`}
             >
               {place}

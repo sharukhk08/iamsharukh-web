@@ -9,8 +9,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#08090d",
-        secondary: "#1b1d23",
+        // Theme colours are CSS variables (see app/globals.css) so light and dark share classes.
+        primary: "rgb(var(--bg) / <alpha-value>)",
+        secondary: "rgb(var(--surface) / <alpha-value>)",
+        "surface-hover": "rgb(var(--surface-hover) / <alpha-value>)",
+        "surface-2": "rgb(var(--surface-2) / <alpha-value>)",
+        fg: "rgb(var(--fg) / <alpha-value>)",
+        "fg-soft": "rgb(var(--fg-soft) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        onfg: "rgb(var(--onfg) / <alpha-value>)",
+        accent: "rgb(var(--accent) / <alpha-value>)",
       },
       screens: {
         "3xl": "1600px",

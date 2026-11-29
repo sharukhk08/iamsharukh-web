@@ -8,5 +8,5 @@ export default function Home() {
   const posts = getPosts()
     .slice(0, 2)
     .map(({ slug, title, description, date }) => ({ slug, title, description, date }))
-  return <HomeClient projects={getProjects()} posts={posts} />
+  return <HomeClient projectNames={getProjects().map((p) => p.name)} projects={getProjects().slice(0, 6)} showreel={getProjects().slice(6, 22)} posts={posts} />
 }

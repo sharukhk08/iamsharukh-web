@@ -67,127 +67,215 @@ export default async function CaseStudyPage({ params }: PageProps) {
     ],
   }
 
+  // Same category first, then the rest, so every page links on to three more projects.
+  const others = getProjects().filter((p) => p.slug !== study.slug)
+  const related = [
+    ...others.filter((p) => p.category && p.category === study.category),
+    ...others.filter((p) => !p.category || p.category !== study.category),
+  ].slice(0, 3)
+
   const sections = [
     ['The challenge', study.challenge],
     ['What I built', study.solution],
     ['The outcome', study.outcome],
   ] as const
 
+  const eyebrow = 'flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.18em] text-muted'
+  const btnSolid =
+    'rounded-full border border-fg bg-fg px-6 py-3 text-[14px] font-medium text-onfg transition-colors hover:bg-transparent hover:text-fg'
+  const btnOutline = 'btn-fill rounded-full border border-fg/30 px-6 py-3 text-[14px] font-medium'
+
   return (
-    <main className="mx-auto w-[90%] max-w-[1000px] pt-10 md:pt-16">
+    <main className="relative overflow-hidden">
       <JsonLd data={work} />
       <JsonLd data={breadcrumb} />
+      <div className="pointer-events-none absolute -left-40 top-0 h-[460px] w-[460px] rounded-full bg-accent/15 blur-[120px]" />
 
-      <p className="text-[14px] text-[#c9c4bd]">
-        <Link href="/work" className="hover:underline">
-          Work
-        </Link>{' '}
-        / {study.name}
-      </p>
-      <h1 className="mt-4 text-[36px] leading-tight md:text-[56px]">{study.name}</h1>
-      <p className="mt-4 max-w-[760px] text-[18px] text-[#c9c4bd]">{study.summary}</p>
+      <section className="relative mx-auto w-[90%] max-w-[1440px] pb-12 pt-14 md:pb-20 md:pt-24">
+        <p className="text-[14px] text-fg-soft">
+          <Link href="/work" className="link-slide">
+            Work
+          </Link>{' '}
+          / {study.name}
+        </p>
+        {study.category && (
+          <p className={`mt-10 ${eyebrow}`}>
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+            {study.category}
+          </p>
+        )}
+        <h1 className="mt-6 max-w-[1100px] text-[44px] font-medium leading-[1.02] tracking-tight md:text-[80px]">
+          {study.name}
+        </h1>
+        <p className="mt-6 max-w-[760px] text-[18px] leading-relaxed text-fg-soft md:text-[20px]">
+          {study.summary}
+        </p>
 
-      <ul className="mt-6 flex flex-wrap gap-2">
-        {study.technologies.map((tech) => (
-          <li
-            key={tech}
-            className="rounded-full border border-[#e4ded7]/30 px-4 py-2 text-[14px]"
-          >
-            {tech}
-          </li>
-        ))}
-      </ul>
-
-      {(study.liveUrl || study.repoUrl) && (
-        <div className="mt-6 flex flex-wrap gap-4">
-          {study.liveUrl && (
-            <a
-              href={study.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-md border-2 border-[#e4ded7] bg-[#e4ded7] px-6 py-3 text-[14px] font-semibold uppercase text-[#0E1016] transition-colors hover:bg-transparent hover:text-[#e4ded7]"
-            >
-              View live site
-            </a>
+        <dl className="mt-12 grid border-y border-fg/10 md:grid-cols-[1fr_2fr_1fr] md:divide-x md:divide-fg/10">
+          {study.category && (
+            <div className="py-6 md:pr-8">
+              <dt className="text-[13px] font-semibold uppercase tracking-[0.18em] text-muted">Category</dt>
+              <dd className="mt-2 text-[16px]">{study.category}</dd>
+            </div>
           )}
-          {study.repoUrl && (
-            <a
-              href={study.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-md border-2 border-[#e4ded7]/40 px-6 py-3 text-[14px] font-semibold uppercase text-[#e4ded7] transition-colors hover:border-[#e4ded7] hover:bg-[#e4ded7] hover:text-[#0E1016]"
-            >
-              View code
-            </a>
+          <div className="border-t border-fg/10 py-6 md:border-t-0 md:px-8">
+            <dt className="text-[13px] font-semibold uppercase tracking-[0.18em] text-muted">Stack</dt>
+            <dd className="mt-3">
+              <ul className="flex flex-wrap gap-2">
+                {study.technologies.map((tech) => (
+                  <li key={tech} className="rounded-full border border-fg/15 px-4 py-1.5 text-[14px]">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          {(study.liveUrl || study.repoUrl) && (
+            <div className="border-t border-fg/10 py-6 md:border-t-0 md:pl-8">
+              <dt className="text-[13px] font-semibold uppercase tracking-[0.18em] text-muted">Live site</dt>
+              <dd className="mt-3 flex flex-wrap gap-3">
+                {study.liveUrl && (
+                  <a href={study.liveUrl} target="_blank" rel="noopener noreferrer" className={btnSolid}>
+                    View live site
+                  </a>
+                )}
+                {study.repoUrl && (
+                  <a href={study.repoUrl} target="_blank" rel="noopener noreferrer" className={btnOutline}>
+                    View code
+                  </a>
+                )}
+              </dd>
+            </div>
           )}
+        </dl>
+      </section>
+
+      <div className="mx-auto w-[90%] max-w-[1440px]">
+        <Reveal>
+          <div className="overflow-hidden rounded-[28px] border border-fg/10 bg-secondary shadow-[0_30px_80px_-30px_rgba(0,0,0,0.6)]">
+            <div className="flex items-center gap-2 border-b border-fg/10 px-4 py-3">
+              <span className="h-3 w-3 rounded-full bg-fg/15" />
+              <span className="h-3 w-3 rounded-full bg-fg/15" />
+              <span className="h-3 w-3 rounded-full bg-fg/15" />
+              {study.liveUrl && (
+                <span className="ml-3 truncate rounded-md bg-surface-2 px-3 py-1 text-[12px] text-muted">
+                  {study.liveUrl.replace(/^https:\/\//, '')}
+                </span>
+              )}
+            </div>
+            <Image
+              src={study.cover}
+              alt={`${study.name} screenshot`}
+              className="w-full"
+              sizes="(max-width: 1440px) 90vw, 1440px"
+              priority
+            />
+          </div>
+        </Reveal>
+      </div>
+
+      <div className="mx-auto w-[90%] max-w-[1440px] py-20 md:py-32">
+        {sections.map(
+          ([heading, text], i) =>
+            text && (
+              <Reveal key={heading}>
+                <section className="grid gap-6 border-t border-fg/10 py-10 md:grid-cols-[1fr_2fr] md:gap-16 md:py-14">
+                  <div>
+                    <p className={eyebrow}>
+                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                      {String(i + 1).padStart(2, '0')}
+                    </p>
+                    <h2 className="mt-4 text-[34px] font-medium leading-[1.02] tracking-tight md:text-[56px]">
+                      {heading}
+                    </h2>
+                  </div>
+                  <p className="max-w-[760px] text-[17px] leading-relaxed text-fg-soft md:text-[20px]">{text}</p>
+                </section>
+              </Reveal>
+            ),
+        )}
+      </div>
+
+      {study.shots.length > 0 && (
+        <div className="mx-auto w-[90%] max-w-[1440px] pb-20 md:pb-32">
+          <Reveal>
+            <ul className="grid gap-6 md:grid-cols-2">
+              {study.shots.map((shot, index) => (
+                <li key={shot.src} className="img-zoom overflow-hidden rounded-[28px] border border-fg/10 bg-secondary">
+                  <Image
+                    src={shot}
+                    alt={`${study.name} screenshot ${index + 2}`}
+                    className="w-full"
+                    sizes="(max-width: 768px) 90vw, 700px"
+                  />
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       )}
 
-      <Reveal className="mt-10">
-        <Image
-          src={study.cover}
-          alt={`${study.name} screenshot`}
-          className="w-full rounded-3xl"
-          sizes="(max-width: 1000px) 90vw, 1000px"
-          priority
-        />
-      </Reveal>
-
-      {study.shots.length > 0 && (
-        <Reveal className="mt-10">
-          <ul className="grid gap-4 md:grid-cols-2">
-            {study.shots.map((shot, index) => (
-              <li key={shot.src}>
-                <Image
-                  src={shot}
-                  alt={`${study.name} screenshot ${index + 2}`}
-                  className="w-full rounded-3xl"
-                  sizes="(max-width: 768px) 90vw, 500px"
-                />
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      )}
-
-      {sections.map(
-        ([heading, text]) =>
-          text && (
-            <Reveal key={heading} className="mt-12">
-              <h2 className="text-[26px] md:text-[32px]">{heading}</h2>
-              <p className="mt-3 max-w-[760px] text-[16px] leading-relaxed text-[#c9c4bd] md:text-[18px]">
-                {text}
+      {related.length > 0 && (
+        <section className="border-t border-fg/10 py-20 md:py-32">
+          <div className="mx-auto w-[90%] max-w-[1440px]">
+            <Reveal>
+              <p className={eyebrow}>
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                Keep exploring
               </p>
+              <h2 className="mt-4 text-[34px] font-medium leading-[1.02] tracking-tight md:text-[56px]">
+                More projects
+              </h2>
+              <ul className="mt-12 grid gap-6 sm:grid-cols-3">
+                {related.map((item) => (
+                  <li key={item.slug}>
+                    <Link
+                      href={`/work/${item.slug}`}
+                      className="group block overflow-hidden rounded-[28px] border border-fg/10 bg-secondary card-lift"
+                    >
+                      <div className="img-zoom overflow-hidden">
+                        <Image
+                          src={item.cover}
+                          alt={`${item.name} screenshot`}
+                          className="aspect-[16/10] w-full object-cover object-top"
+                          sizes="(max-width: 640px) 90vw, 440px"
+                        />
+                      </div>
+                      <p className="p-6 text-[20px] font-medium tracking-tight">{item.name}</p>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </Reveal>
-          ),
-      )}
-
-      <ShareButtons url={url} title={study.name} text={study.summary} />
-
-      <Reveal className="mt-16">
-        <section className="rounded-3xl bg-secondary p-8 md:p-12">
-          <h2 className="text-[26px] md:text-[32px]">Want something like this?</h2>
-          <p className="mt-3 max-w-[600px] text-[16px] text-[#c9c4bd]">
-            Tell me about your project and I will reply with next steps.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-4">
-            <Link
-              href={contactHref()}
-              className="rounded-md border-2 border-[#e4ded7] bg-[#e4ded7] px-6 py-3 text-[14px] font-semibold uppercase text-[#0E1016] transition-colors hover:bg-transparent hover:text-[#e4ded7]"
-            >
-              Send an enquiry
-            </Link>
-            <a
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-md border-2 border-[#e4ded7]/40 px-6 py-3 text-[14px] font-semibold uppercase text-[#e4ded7] transition-colors hover:border-[#e4ded7] hover:bg-[#e4ded7] hover:text-[#0E1016]"
-            >
-              Book a free 30-minute call
-            </a>
           </div>
         </section>
-      </Reveal>
+      )}
+
+      <div className="mx-auto w-[90%] max-w-[1440px]">
+        <ShareButtons url={url} title={study.name} text={study.summary} />
+      </div>
+
+      <div className="mx-auto w-[90%] max-w-[1440px] pb-20 pt-16 md:pb-32">
+        <Reveal>
+          <section className="relative overflow-hidden rounded-[28px] border border-fg/10 bg-secondary p-8 md:p-16">
+            <div className="pointer-events-none absolute -right-20 -top-20 h-[300px] w-[300px] rounded-full bg-accent/15 blur-[120px]" />
+            <h2 className="relative max-w-[700px] text-[34px] font-medium leading-[1.02] tracking-tight md:text-[56px]">
+              Want something like this?
+            </h2>
+            <p className="relative mt-4 max-w-[600px] text-[16px] text-fg-soft md:text-[18px]">
+              Tell me about your project and I will reply with next steps.
+            </p>
+            <div className="relative mt-8 flex flex-wrap gap-4">
+              <Link href={contactHref()} className={btnSolid}>
+                Send an enquiry
+              </Link>
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={btnOutline}>
+                Book a free 30-minute call
+              </a>
+            </div>
+          </section>
+        </Reveal>
+      </div>
     </main>
   )
 }

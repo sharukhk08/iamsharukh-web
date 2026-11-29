@@ -1,4 +1,5 @@
 import { journey } from '../lib/journey'
+import { monaSans } from '../fonts/monaSans'
 import CountUp from './effects/CountUp'
 import IconBadge from './IconBadge'
 import Reveal from './Reveal'
@@ -9,48 +10,59 @@ const STATS = [
   { to: 10, suffix: '', label: 'students placed' },
 ]
 
-// A vertical timeline with a line that connects the steps. Content comes from
-// app/lib/journey.ts so a new chapter is one entry in that list.
+// Two columns: title, intro and numbers stay in view on the left, the timeline
+// reads down the right. Content comes from app/lib/journey.ts so a new chapter is
+// one entry in that list. The section brings its own page width, like the other
+// sections on the About page.
 export default function Journey() {
   return (
-    <section className="mt-16" aria-labelledby="journey-title">
-      <h2 id="journey-title" className="text-[28px] md:text-[40px]">
-        My journey
-      </h2>
-      <p className="mt-3 max-w-[640px] text-[16px] leading-relaxed text-[#c9c4bd]">
-        From learning to code to building software for clients, starting a company in Hisar and
-        teaching the next group of developers.
-      </p>
+    <section
+      className="mx-auto grid w-[90%] max-w-[1440px] gap-12 border-t border-fg/10 py-20 md:py-32 lg:grid-cols-12 lg:gap-16"
+      aria-labelledby="journey-title"
+    >
+      <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+        <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.18em] text-muted">
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+          How I got here
+        </p>
+        <h2
+          id="journey-title"
+          className={`${monaSans.className} mt-4 text-[34px] font-medium leading-[1.05] tracking-tight text-fg md:text-[56px]`}
+        >
+          My journey
+        </h2>
+        <p className="mt-5 max-w-[520px] text-[16px] leading-relaxed text-fg-soft md:text-[17px]">
+          From learning to code to building software for clients, starting a company in Hisar and
+          teaching the next group of developers.
+        </p>
 
-      <dl className="mt-8 grid grid-cols-3 gap-2 sm:gap-4">
-        {STATS.map((stat) => (
-          <div key={stat.label} className="flex flex-col rounded-3xl bg-secondary p-3 text-center sm:p-6">
-            <dt className="order-2 mt-1 text-[11px] uppercase tracking-wide text-[#c9c4bd] sm:text-[13px]">
-              {stat.label}
-            </dt>
-            <dd className="order-1 text-[32px] font-semibold md:text-[56px]">
-              <CountUp to={stat.to} suffix={stat.suffix} />
-            </dd>
-          </div>
-        ))}
-      </dl>
+        <dl className="mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-[28px] border border-fg/10 bg-fg/10">
+          {STATS.map((stat) => (
+            <div key={stat.label} className="flex flex-col bg-secondary p-4 sm:p-6">
+              <dt className="order-2 mt-3 text-[12px] text-muted sm:text-[14px]">{stat.label}</dt>
+              <dd className="order-1 text-[30px] font-light leading-none tracking-tight md:text-[48px]">
+                <CountUp to={stat.to} suffix={stat.suffix} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
 
-      <ol className="relative mt-10 space-y-6 border-l border-[#e4ded7]/20 pl-8 md:pl-12">
+      <ol className="relative space-y-5 border-l border-fg/15 pl-8 md:pl-12 lg:col-span-7">
         {journey.map((step, index) => (
           <li key={step.title} className="relative">
+            {/* 12px dot centred on the 1px line (pl-8 / md:pl-12 plus the border). */}
             <span
               aria-hidden="true"
-              className="absolute -left-[41px] top-6 h-3 w-3 rounded-full border-2 border-[#e4ded7] bg-[#0E1016] md:-left-[57px]"
+              className="absolute -left-[39px] top-8 h-3 w-3 rounded-full bg-accent ring-4 ring-accent/20 md:-left-[55px]"
             />
             <Reveal delay={(index % 3) * 80}>
-              <div className="flex gap-4 rounded-3xl bg-secondary p-6 md:p-8">
+              <div className="card-lift flex gap-4 rounded-3xl border border-fg/10 bg-secondary p-6 md:gap-5 md:p-8">
                 <IconBadge icon={step.icon} className="self-start" />
                 <div>
-                  <p className="text-[12px] font-semibold uppercase tracking-wide text-[#c9c4bd]">
-                    {step.label}
-                  </p>
-                  <h3 className="mt-1 text-[20px] md:text-[24px]">{step.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-[#c9c4bd]">{step.text}</p>
+                  <p className="text-[13px] font-medium text-muted">{step.label}</p>
+                  <h3 className="mt-1 text-[20px] font-semibold tracking-tight md:text-[24px]">{step.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-fg-soft">{step.text}</p>
                 </div>
               </div>
             </Reveal>

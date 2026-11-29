@@ -10,14 +10,14 @@ export default function SectionHeading({
   intro?: string
 }) {
   return (
-    <div className="flex flex-col items-center text-center text-[#e4ded7]">
+    <div className="flex flex-col items-center text-center text-fg">
       <h2
-        className={`${monaSans.className} font-extrabold uppercase leading-[0.9em] text-[clamp(48px,9vw,120px)]`}
+        className={`${monaSans.className} font-medium leading-[1.02] tracking-tight text-[clamp(36px,6vw,76px)]`}
       >
         {title}
       </h2>
       {intro && (
-        <p className="mt-6 w-[90%] max-w-[560px] text-[14px] font-semibold uppercase md:text-[16px]">
+        <p className="mt-5 w-[90%] max-w-[620px] text-[15px] text-fg-soft md:text-[17px]">
           {intro}
         </p>
       )}

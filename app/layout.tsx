@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from 'next'
-import { Syne } from 'next/font/google'
+import { DM_Sans } from 'next/font/google'
 import { ReactNode } from 'react'
 import './globals.css'
 import GoogleAnalytics from './GoogleAnalytics'
 import AnalyticsEvents from './components/AnalyticsEvents'
 import { JsonLd, organizationJsonLd, personJsonLd, websiteJsonLd } from './lib/jsonLd'
 import { SITE } from './lib/site'
+import CustomCursor from './components/CustomCursor'
 
-const syne = Syne({
+const bodyFont = DM_Sans({
   subsets: ['latin'],
   display: 'swap',
   weight: ['400', '500', '600', '700', '800'],
@@ -22,6 +23,15 @@ export const metadata: Metadata = {
   description: SITE.description,
   generator: 'Next.js',
   manifest: '/site.webmanifest',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
+  },
   applicationName: SITE.siteName,
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
@@ -78,8 +88,11 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'dark',
+  colorScheme: 'light dark',
 }
+
+// Runs before paint: use the saved theme, else the visitor's system setting.
+const themeScript = `try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark'}`
 
 type RootLayoutProps = {
   children: ReactNode
@@ -87,9 +100,12 @@ type RootLayoutProps = {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
-        className={`${syne.className} scroll-smooth scrollbar-thin scrollbar-track-primary scrollbar-thumb-secondary`}
+        className={`${bodyFont.className} scroll-smooth scrollbar-thin scrollbar-track-primary scrollbar-thumb-secondary`}
       >
         <JsonLd data={personJsonLd} />
         <JsonLd data={websiteJsonLd} />
@@ -97,6 +113,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <GoogleAnalytics />
         <AnalyticsEvents />
         {children}
+        <CustomCursor />
       </body>
     </html>
   )

@@ -17,7 +17,7 @@ const NavBar = () => {
   };
 
   return (
-    <nav className="fixed bottom-10 left-0 right-0 z-50 my-0  mx-auto  flex w-[340px] items-center justify-center gap-0 rounded-lg bg-[#07070a]/90 px-1 py-1 text-[#e4ded7] backdrop-blur-md sm:w-[460px] sm:gap-1 md:p-2 lg:w-[480px]">
+    <nav data-theme="dark" className="fixed bottom-10 left-0 right-0 z-50 my-0  mx-auto  flex w-[340px] items-center justify-center gap-0 rounded-lg bg-[#07070a]/90 px-1 py-1 text-fg backdrop-blur-md sm:w-[460px] sm:gap-1 md:p-2 lg:w-[480px]">
       {/* <Link
         href="https://drive.google.com/file/d/1Mmwl-FRGPm5QVe3AjtukJr_Jpc366Ear/view"
         target="_blank"

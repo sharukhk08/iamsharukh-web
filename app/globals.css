@@ -29,14 +29,51 @@
   }
 }
 
+/* Theme tokens as "r g b" channels so Tailwind can add opacity.
+   Dark is the default; a script in layout.tsx sets data-theme="light" when chosen.
+   Any element can force a theme with data-theme (the floating nav stays dark). */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: 12 12 14;
+  --surface: 24 24 28;
+  --surface-hover: 34 34 40;
+  --surface-2: 18 18 21;
+  --fg: 244 242 238;
+  --fg-soft: 200 198 193;
+  --muted: 149 151 157;
+  --onfg: 14 16 22;
+  --accent: 255 122 77;
+  --hero-fade: 0.7;
+}
+:root[data-theme='light'],
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: 250 248 243;
+  --surface: 255 255 255;
+  --surface-hover: 255 253 249;
+  --surface-2: 243 240 233;
+  --fg: 20 20 20;
+  --fg-soft: 62 60 56;
+  --muted: 110 108 102;
+  --onfg: 245 243 238;
+  --accent: 242 106 61;
+  --hero-fade: 0.07;
+}
+[data-theme] {
+  color: rgb(var(--fg));
+}
+
+
 html,
 body {
   overscroll-behavior: none;
-  background-color: #08090d;
+  background-color: rgb(var(--bg));
+  transition: background-color 0.25s ease;
 }
 
 body {
-  overflow-y: hidden;
+  overflow-y: auto;
 }
 
 /* Content pages have no preloader to unlock scrolling, so they opt in with .scroll-page */
@@ -188,7 +225,7 @@ body:has(.scroll-page) {
   transition: opacity 0.3s ease;
   background: radial-gradient(
     380px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(228, 222, 215, 0.14),
+    rgb(var(--fg) / 0.14),
     transparent 70%
   );
 }
@@ -245,7 +282,7 @@ body:has(.scroll-page) {
   height: 420px;
   top: -140px;
   left: 8%;
-  background: #e4ded7;
+  background: rgb(var(--fg));
   opacity: 0.1;
 }
 .aurora span:nth-child(2) {
@@ -253,7 +290,7 @@ body:has(.scroll-page) {
   height: 360px;
   top: 40px;
   right: 6%;
-  background: #95979d;
+  background: rgb(var(--muted));
   opacity: 0.1;
   animation-delay: -6s;
 }
@@ -296,7 +333,7 @@ body:has(.scroll-page) {
 
 /* Shimmering text */
 .shiny-text {
-  background: linear-gradient(110deg, #95979d 35%, #ffffff 50%, #95979d 65%);
+  background: linear-gradient(110deg, rgb(var(--muted)) 35%, rgb(var(--fg)) 50%, rgb(var(--muted)) 65%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -315,7 +352,7 @@ body:has(.scroll-page) {
   .shiny-text {
     animation: none;
     background: none;
-    color: #c9c4bd;
+    color: rgb(var(--fg-soft));
   }
 }
 
@@ -324,18 +361,17 @@ body:has(.scroll-page) {
 .site-page h1,
 .site-page h2[class*='md:text-[32px]'] {
   font-family: var(--font-mona), sans-serif;
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 0.92;
-  letter-spacing: -0.005em;
-  color: #e4ded7;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: rgb(var(--fg));
 }
 /* One scale for every page title, so none is oversized. */
 .site-page h1 {
-  font-size: clamp(42px, 7vw, 88px);
+  font-size: clamp(38px, 6vw, 76px);
 }
 .site-page h2[class*='md:text-[32px]'] {
-  font-size: clamp(30px, 4.2vw, 52px);
+  font-size: clamp(28px, 3.6vw, 44px);
 }
 /* Long titles (blog posts, location pages) use a smaller step of the scale. */
 .site-page h1.h1-compact {
@@ -346,7 +382,7 @@ body:has(.scroll-page) {
   inset: 0 0 auto 0;
   height: 680px;
   z-index: -20;
-  opacity: 0.7;
+  opacity: var(--hero-fade);
   pointer-events: none;
   -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
   mask-image: linear-gradient(to bottom, #000 30%, transparent);
@@ -361,6 +397,67 @@ body:has(.scroll-page) {
   content: '';
   position: absolute;
   inset: 0;
-  background: #08090d;
+  background: rgb(var(--bg));
   mix-blend-mode: color;
 }
+
+/* ---- Print (Save as PDF on /resume): plain black on white, no chrome ---- */
+@media print {
+  :root,
+  [data-theme] {
+    --bg: 255 255 255;
+    --surface: 247 247 245;
+    --fg: 0 0 0;
+    --fg-soft: 50 50 50;
+    --muted: 90 90 90;
+    --onfg: 255 255 255;
+  }
+  .no-print,
+  .site-page > header,
+  .site-page footer,
+  .page-hero,
+  .aurora {
+    display: none !important;
+  }
+  body {
+    overflow: visible !important;
+  }
+}
+
+::selection {
+  background: rgb(var(--accent));
+  color: #fff;
+}
+
+/* Hover system: used by cards, links and buttons across the site. */
+.card-lift { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s; }
+.card-lift:hover { transform: translateY(-6px); border-color: rgb(var(--accent) / .7); box-shadow: 0 24px 50px -24px rgb(var(--accent) / .45); }
+.img-zoom img { transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.card-lift:hover .img-zoom img, .img-zoom:hover img { transform: scale(1.06); }
+.link-slide { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .35s; }
+.link-slide:hover { background-size: 100% 1.5px; }
+.btn-fill { position: relative; overflow: hidden; isolation: isolate; }
+.btn-fill::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(var(--accent)); transform: translateY(101%); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.btn-fill:hover::before { transform: translateY(0); }
+.btn-fill:hover { color: #fff; border-color: rgb(var(--accent)); }
+
+@keyframes reel-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@keyframes reel-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+.animate-reel-up { animation: reel-up 40s linear infinite; }
+.animate-reel-down { animation: reel-down 46s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .animate-reel-up, .animate-reel-down { animation: none; } }
+@keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.animate-marquee-left { animation: marquee-left 70s linear infinite; }
+.animate-marquee-right { animation: marquee-right 80s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .animate-marquee-left, .animate-marquee-right { animation: none; } }
+
+/* Custom cursor (see components/CustomCursor.tsx). Only active when .has-cursor is set. */
+.has-cursor, .has-cursor a, .has-cursor button, .has-cursor [role='button'] { cursor: none; }
+.cursor-dot, .cursor-ring { position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none; }
+.cursor-dot { width: 8px; height: 8px; border-radius: 9999px; background: rgb(var(--accent)); transition: opacity .2s; }
+.cursor-ring { width: 38px; height: 38px; border-radius: 9999px; border: 1.5px solid rgb(var(--accent) / .7); display: flex; align-items: center; justify-content: center; transition: width .3s cubic-bezier(.2,.8,.2,1), height .3s cubic-bezier(.2,.8,.2,1), background-color .3s, border-color .3s, opacity .2s; }
+.cursor-ring span { font-size: 13px; font-weight: 600; color: #fff; opacity: 0; transition: opacity .2s; }
+.cursor-ring[data-state='link'] { width: 64px; height: 64px; background: rgb(var(--accent) / .14); }
+.cursor-ring[data-state='view'] { width: 88px; height: 88px; background: rgb(var(--accent)); border-color: rgb(var(--accent)); }
+.cursor-ring[data-state='view'] span { opacity: 1; }

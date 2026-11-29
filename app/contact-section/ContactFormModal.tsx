@@ -1,6 +1,7 @@
 import React from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X } from 'lucide-react'
+import { monaSans } from '../fonts/monaSans'
 import EnquiryForm from './EnquiryForm'
 
 interface ContactFormModalProps {
@@ -23,7 +24,7 @@ const ContactFormModal: React.FC<ContactFormModalProps> = ({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[9999] flex w-full items-start justify-center bg-black bg-opacity-50 backdrop-blur-sm sm:pt-20"
+        className="fixed inset-0 z-[9999] flex w-full items-start justify-center bg-primary/75 p-3 backdrop-blur-sm sm:p-4 sm:pt-20"
       >
         <motion.div
           role="dialog"
@@ -32,17 +33,17 @@ const ContactFormModal: React.FC<ContactFormModalProps> = ({
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.9, opacity: 0 }}
-          className="relative max-h-[calc(100vh-10px)] w-full max-w-lg overflow-auto rounded-lg bg-[#0E1016] p-6 text-[#e4ded7]"
+          className="relative max-h-[calc(100dvh-24px)] w-full max-w-lg overflow-auto rounded-3xl border border-fg/10 bg-secondary p-5 text-fg shadow-2xl sm:max-h-[calc(100dvh-96px)] sm:p-7"
         >
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute right-4 top-4 text-[#e4ded7] hover:text-white"
+            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-fg/15 text-fg transition-colors hover:border-accent hover:text-accent"
           >
-            <X size={24} />
+            <X size={20} />
           </button>
-          <h2 id="contact-title" className="mb-2 text-2xl font-bold">
+          <h2 id="contact-title" className={`${monaSans.className} mb-4 pr-12 text-[26px] font-medium leading-tight tracking-tight md:text-[30px]`}>
             Let&apos;s Work Together
           </h2>
           <EnquiryForm initialService={initialService} onClose={onClose} />

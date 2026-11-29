@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
+import { themeColor } from '../../utils/themeColor'
 
 // A field of triangles, circles and squares that brighten and grow along
 // rolling waves. Which shape appears where drifts slowly, so the field breaks
@@ -43,7 +44,7 @@ export default function ShapeWaves({
     const draw = (seconds: number) => {
       const t = seconds * speed
       ctx.clearRect(0, 0, width, height)
-      ctx.fillStyle = '#e4ded7'
+      ctx.fillStyle = themeColor()
       const cols = Math.ceil(width / cell)
       const rows = Math.ceil(height / cell)
 

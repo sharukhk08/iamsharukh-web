@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { pageMeta } from '../lib/seo'
-import { CalendarDays, Mail, MapPin } from 'lucide-react'
+import { ArrowUpRight, CalendarDays, Mail, MapPin } from 'lucide-react'
 import ContactForm from '../contact-section/ContactForm'
+import { monaSans } from '../fonts/monaSans'
 import RevealWords from '../components/effects/RevealWords'
 import PageBackdrop from '../components/PageBackdrop'
 import ProcessTrace from '../components/effects/ProcessTrace'
@@ -54,99 +55,115 @@ const ways = [
   },
 ]
 
+const card = 'card-lift rounded-3xl border border-fg/10 bg-secondary p-6'
+const iconWrap = 'flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-accent text-white shadow-lg shadow-accent/30'
+
 export default function ContactPage() {
   return (
     <main className="mx-auto w-[90%] max-w-[1440px] pt-10 md:pt-16">
       <JsonLd data={jsonLd} />
       <PageBackdrop />
 
-      <h1 className="text-[36px] leading-tight md:text-[56px]">
-        <RevealWords text="Contact" />
-      </h1>
-      <p className="mt-4 max-w-[680px] text-[16px] text-[#c9c4bd] md:text-[18px]">
-        Have a project, or want to learn? Answer a few quick questions and I
-        will reply with next steps. You can also use any of the options on the
-        right.
-      </p>
+      {/* Editorial hero: text on the left, the other ways to reach me on the right. */}
+      <section className="grid items-center gap-12 pb-20 md:pb-32 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.18em] text-muted">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+            Start a project or ask a question
+          </p>
+          <h1 className="mt-6 !text-[44px] font-medium leading-[1.02] tracking-tight md:!text-[80px]">
+            <RevealWords text="Contact" />
+          </h1>
+          <p className="mt-8 max-w-[560px] text-[16px] leading-relaxed text-fg-soft md:text-[18px]">
+            Have a project, or want to learn? Answer a few quick questions and I
+            will reply with next steps. You can also use any of the options on the
+            right.
+          </p>
+        </div>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[3fr_2fr]">
-        <section
-          aria-labelledby="enquiry-title"
-          className="rounded-3xl bg-secondary p-6 md:p-8"
-        >
-          <h2 id="enquiry-title" className="mb-4 text-[24px]">
-            Send an enquiry
-          </h2>
-          <ContactForm />
-        </section>
-
-        <aside className="space-y-4">
-          <ProcessTrace
-            title="What happens after you send this"
-            steps={[
-              'I read your message',
-              'I reply with questions or next steps',
-              'We agree the scope and a plan',
-              'I build and keep you updated',
-              'Launch, handover and support',
-            ]}
-          />
+        <div className="grid gap-4 sm:grid-cols-2">
           {ways.map(({ icon: Icon, title, text, href, label, external }) => (
             <a
               key={title}
               href={href}
               {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className="flex items-start gap-4 rounded-3xl bg-secondary p-5 transition hover:bg-[#23262e]"
+              className={`${card} group flex flex-col`}
             >
-              <span className="rounded-2xl bg-[#e4ded7]/10 p-3 text-[#e4ded7]">
-                <Icon size={22} />
+              <span className={iconWrap}>
+                <Icon size={22} aria-hidden="true" />
               </span>
-              <span>
-                <span className="block text-[18px] font-semibold">{title}</span>
-                <span className="mt-1 block break-all text-[14px] text-[#95979D]">
-                  {text}
-                </span>
-                <span className="mt-2 block text-[13px] underline underline-offset-2">
-                  {label}
-                </span>
+              <span className="mt-8 block text-[18px] font-semibold">{title}</span>
+              <span className="mt-1 block break-words text-[14px] text-muted">
+                {text}
+              </span>
+              <span className="mt-auto inline-flex items-center gap-1 pt-4 text-[13px] font-medium text-accent">
+                <span className="link-slide group-hover:[background-size:100%_1.5px]">{label}</span>
+                <ArrowUpRight size={14} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </span>
             </a>
           ))}
 
-          <div className="flex items-start gap-4 rounded-3xl bg-secondary p-5">
-            <span className="rounded-2xl bg-[#e4ded7]/10 p-3 text-[#e4ded7]">
-              <Mail size={22} />
+          <div className={`${card} flex flex-col`}>
+            <span className={iconWrap}>
+              <Mail size={22} aria-hidden="true" />
             </span>
-            <span>
-              <span className="block text-[18px] font-semibold">Email</span>
-              <span className="mt-1 block text-[14px] text-[#95979D]">
-                The form above is the fastest way to reach me.
-              </span>
-              <RevealEmail className="mt-2 block text-[13px]" />
+            <span className="mt-8 block text-[18px] font-semibold">Email</span>
+            <span className="mt-1 block text-[14px] text-muted">
+              The form above is the fastest way to reach me.
+            </span>
+            <RevealEmail className="mt-auto block pt-4 text-[13px]" />
+          </div>
+
+          <div className={`${card} flex flex-col`}>
+            <span className={iconWrap}>
+              <MapPin size={22} aria-hidden="true" />
+            </span>
+            <span className="mt-8 block text-[18px] font-semibold">Visit in Hisar</span>
+            <span className="mt-1 block text-[14px] text-muted">
+              {HISAR_OFFICE.name}, {HISAR_OFFICE.address}
+            </span>
+            <span className="mt-1 block text-[14px] text-muted">
+              {HISAR_OFFICE.hours}
             </span>
           </div>
 
-          <div className="rounded-3xl bg-secondary p-5">
+          <div className={`${card} flex flex-col`}>
             <p className="text-[18px] font-semibold">Find me online</p>
-            <SocialLinks className="mt-3" />
+            <SocialLinks className="mt-auto pt-4" />
           </div>
+        </div>
+      </section>
 
-          <div className="flex items-start gap-4 rounded-3xl bg-secondary p-5">
-            <span className="rounded-2xl bg-[#e4ded7]/10 p-3 text-[#e4ded7]">
-              <MapPin size={22} />
-            </span>
-            <span>
-              <span className="block text-[18px] font-semibold">Visit in Hisar</span>
-              <span className="mt-1 block text-[14px] text-[#95979D]">
-                {HISAR_OFFICE.name}, {HISAR_OFFICE.address}
-              </span>
-              <span className="mt-1 block text-[14px] text-[#95979D]">
-                {HISAR_OFFICE.hours}
-              </span>
-            </span>
+      {/* 01: the enquiry form, with what happens next on the left. */}
+      <section
+        aria-labelledby="enquiry-title"
+        className="grid gap-10 border-t border-fg/10 py-20 md:py-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16"
+      >
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <span className={`${monaSans.className} block text-[44px] font-light leading-none text-accent md:text-[56px]`}>
+            01
+          </span>
+          <h2 id="enquiry-title" className="mt-5 text-[28px] font-medium tracking-tight md:text-[32px]">
+            Send an enquiry
+          </h2>
+          <div className="mt-8">
+            <ProcessTrace
+              title="What happens after you send this"
+              steps={[
+                'I read your message',
+                'I reply with questions or next steps',
+                'We agree the scope and a plan',
+                'I build and keep you updated',
+                'Launch, handover and support',
+              ]}
+            />
           </div>
-        </aside>
-      </div>
+        </div>
+        {/* No hover lift on the form card: it would move while people type. */}
+        <div className="rounded-3xl border border-fg/10 bg-secondary p-5 sm:p-8 md:p-10">
+          <ContactForm />
+        </div>
+      </section>
     </main>
   )
 }

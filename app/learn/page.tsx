@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import { pageMeta } from '../lib/seo'
 import Link from 'next/link'
-import { Check } from 'lucide-react'
+import { ArrowUpRight, Check } from 'lucide-react'
+import { monaSans } from '../fonts/monaSans'
 import CountUp from '../components/effects/CountUp'
 import InnovaftBand from '../components/InnovaftBand'
+import ProjectStrip from '../components/ProjectStrip'
 import Magnet from '../components/effects/Magnet'
 import ShapeWaves from '../components/effects/ShapeWaves'
 import LottiePlayer from '../components/LottiePlayer'
@@ -77,6 +79,25 @@ const faqs = [
   },
 ]
 
+// Shared design tokens for this page's editorial layout.
+const display = `${monaSans.className} font-medium tracking-tight`
+const card = 'card-lift rounded-3xl border border-fg/10 bg-secondary'
+const eyebrow = 'flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.18em] text-muted'
+const sectionGrid =
+  'grid gap-10 border-t border-fg/10 py-20 md:py-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-16'
+
+// Left column of a numbered section: big number and the section heading.
+function SectionLabel({ n, title }: { n: string; title: string }) {
+  return (
+    <div className="lg:sticky lg:top-28 lg:self-start">
+      <span className={`${monaSans.className} block text-[44px] font-light leading-none text-accent md:text-[56px]`}>
+        {n}
+      </span>
+      <h2 className="mt-5 text-[28px] font-medium tracking-tight md:text-[32px]">{title}</h2>
+    </div>
+  )
+}
+
 export default function LearnPage() {
   return (
     <main className="mx-auto w-[90%] max-w-[1440px] pt-10 md:pt-16">
@@ -89,170 +110,187 @@ export default function LearnPage() {
         <ShapeWaves className="h-full w-full" />
       </div>
 
-      <div className="mt-4 grid items-center gap-10 lg:grid-cols-2">
+      {/* Editorial hero: text on the left, visual and numbers on the right. */}
+      <section className="grid items-center gap-12 pb-20 md:pb-32 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
         <div>
-          <h1 className="max-w-[900px] text-[36px] leading-tight md:text-[56px]">
+          <p className={eyebrow}>
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+            Mentoring and courses in Hisar
+          </p>
+          <h1 className="mt-6 max-w-[900px] !text-[44px] font-medium leading-[1.02] tracking-tight md:!text-[80px]">
             <RevealWords text="Learn web and app development with real mentoring" />
           </h1>
-          <p className="mt-6 max-w-[780px] text-[16px] leading-relaxed text-[#c9c4bd] md:text-[18px]">
+          <p className="mt-8 max-w-[640px] text-[16px] leading-relaxed text-fg-soft md:text-[18px]">
             I am a full-stack developer with 7 years of experience, and I handle
             the classes and mentoring at Innovaft in Hisar. I have trained 50+
             students, and 10 of them have been placed in jobs. Whether you are
             starting from zero or changing direction, the goal is a clear path and
             real projects you can show.
           </p>
-          <div className="mt-8 flex flex-wrap gap-4">
+          <div className="mt-10 flex flex-wrap gap-4">
             <Magnet>
               <Link
                 href={contactHref('learning')}
-                className="inline-block rounded-md border-2 border-[#e4ded7] bg-[#e4ded7] px-6 py-3 text-[14px] font-semibold uppercase text-[#0E1016] transition-colors hover:bg-transparent hover:text-[#e4ded7]"
+                className="btn-fill inline-block rounded-full border border-fg bg-fg px-6 py-3 text-[14px] font-medium text-onfg"
               >
                 Ask about a course
               </Link>
             </Magnet>
           </div>
         </div>
-        <div>
-          <LottiePlayer src="/lottie/growth-bars.json" staticFrame={119} className="mx-auto aspect-square w-full max-w-[420px] rounded-3xl bg-secondary p-6" />
-        </div>
-      </div>
 
-      <Reveal>
-        <dl className="mt-14 grid grid-cols-3 gap-4 text-center">
-          {[
-            { to: 7, suffix: '', label: 'years of experience' },
-            { to: 50, suffix: '+', label: 'students trained' },
-            { to: 10, suffix: '', label: 'placed in jobs' },
-          ].map((stat) => (
-            <div key={stat.label} className="flex flex-col rounded-3xl bg-secondary p-4 md:p-6">
-              <dt className="order-2 mt-1 text-[12px] text-[#95979D] md:text-[14px]">
-                {stat.label}
-              </dt>
-              <dd className="text-[34px] font-bold text-[#e4ded7] md:text-[52px]">
-                <CountUp to={stat.to} suffix={stat.suffix} />
-              </dd>
+        <Reveal>
+          <div className="grid gap-3 md:gap-4">
+            <div className={`${card} overflow-hidden p-6`}>
+              <LottiePlayer src="/lottie/growth-bars.json" staticFrame={119} className="mx-auto aspect-square w-full max-w-[360px]" />
             </div>
-          ))}
-        </dl>
-      </Reveal>
-
-      <Reveal>
-      <section className="mt-16">
-        <h2 className="text-[26px] md:text-[32px]">Courses</h2>
-        <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {courses.map((course) => (
-            <li key={course.slug}>
-              <SpotlightCard className="h-full rounded-3xl bg-secondary p-6">
-                {(() => {
-                  const Icon = COURSE_ICONS[course.slug]
-                  return Icon ? <IconBadge icon={Icon} /> : null
-                })()}
-                <h3 className="mt-4 text-[20px]">{course.name}</h3>
-                <p className="mt-2 text-[15px] text-[#c9c4bd]">
-                  {course.summary}
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {course.topics.map((topic) => (
-                    <li
-                      key={topic}
-                      className="rounded-full border border-[#e4ded7]/30 px-3 py-1 text-[13px]"
-                    >
-                      {topic}
-                    </li>
-                  ))}
-                </ul>
-              </SpotlightCard>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 text-[14px] text-[#95979D]">
-          Ask for the current syllabus, schedule and fees for each course.
-        </p>
+            <dl className="grid grid-cols-3 gap-3 text-center md:gap-4">
+              {[
+                { to: 7, suffix: '', label: 'years of experience' },
+                { to: 50, suffix: '+', label: 'students trained' },
+                { to: 10, suffix: '', label: 'placed in jobs' },
+              ].map((stat) => (
+                <div key={stat.label} className={`${card} flex flex-col px-2 py-5 md:p-6`}>
+                  <dt className="order-2 mt-2 text-[12px] leading-snug text-muted md:text-[14px]">
+                    {stat.label}
+                  </dt>
+                  <dd className={`${monaSans.className} text-[34px] font-light leading-none text-accent md:text-[48px]`}>
+                    <CountUp to={stat.to} suffix={stat.suffix} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </Reveal>
       </section>
-      </Reveal>
 
-      <Reveal>
-      <section className="mt-16 grid gap-6 md:grid-cols-2">
-        <div className="rounded-3xl bg-secondary p-6 md:p-8">
-          <h2 className="text-[22px]">How learning works</h2>
-          <ul className="mt-4 space-y-3 text-[15px] text-[#c9c4bd]">
-            {[
-              'In-person classes in Hisar, with online support',
-              'Hands-on projects, not just theory',
-              'Mentor support when you get stuck',
-              'Job assistance: resume building, LinkedIn, mock interviews and a portfolio',
-              'A completion certificate',
-            ].map((item) => (
-              <li key={item} className="flex gap-3">
-                <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-[#c9c4bd]" />
-                {item}
+      <section className={sectionGrid}>
+        <SectionLabel n="01" title="Courses" />
+        <Reveal>
+          <ul className="grid gap-5 sm:grid-cols-2">
+            {courses.map((course) => (
+              <li key={course.slug}>
+                <SpotlightCard className={`${card} h-full p-6 md:p-7`}>
+                  {(() => {
+                    const Icon = COURSE_ICONS[course.slug]
+                    return Icon ? <IconBadge icon={Icon} /> : null
+                  })()}
+                  <h3 className={`${display} mt-6 text-[21px]`}>{course.name}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-fg-soft">
+                    {course.summary}
+                  </p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {course.topics.map((topic) => (
+                      <li
+                        key={topic}
+                        className="rounded-full border border-fg/15 px-3 py-1 text-[13px] text-fg-soft"
+                      >
+                        {topic}
+                      </li>
+                    ))}
+                  </ul>
+                </SpotlightCard>
               </li>
             ))}
           </ul>
-        </div>
-        <div className="rounded-3xl bg-secondary p-6 md:p-8">
-          <h2 className="text-[22px]">Not sure what to do next?</h2>
-          <p className="mt-4 text-[15px] leading-relaxed text-[#c9c4bd]">
-            Many people come after school or college without a clear path. You
-            do not need to decide before you talk to us. Come to a free first
-            class, sit with the mentors and ask every question. And if you have
-            started something and are finding it hard, we will help you work
-            out whether to change the pace or the direction. No pressure.
+          <p className="mt-6 text-[14px] text-muted">
+            Ask for the current syllabus, schedule and fees for each course.
           </p>
-        </div>
+        </Reveal>
       </section>
-      </Reveal>
 
-      <Reveal>
-      <section className="mt-16">
-        <h2 className="text-[26px] md:text-[32px]">Questions</h2>
-        <dl className="mt-6 space-y-6">
-          {faqs.map((faq) => (
-            <div key={faq.q}>
-              <dt className="text-[18px] font-semibold">{faq.q}</dt>
-              <dd className="mt-2 max-w-[760px] text-[15px] text-[#c9c4bd]">
-                {faq.a}
-              </dd>
+      <section className={sectionGrid}>
+        <SectionLabel n="02" title="How learning works" />
+        <Reveal>
+          <div className="grid gap-5 md:grid-cols-2">
+            <div className={`${card} p-6 md:p-8`}>
+              <ul className="space-y-4 text-[15px] text-fg-soft">
+                {[
+                  'In-person classes in Hisar, with online support',
+                  'Hands-on projects, not just theory',
+                  'Mentor support when you get stuck',
+                  'Job assistance: resume building, LinkedIn, mock interviews and a portfolio',
+                  'A completion certificate',
+                ].map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
-          ))}
-        </dl>
-      </section>
-      </Reveal>
-
-      <Reveal>
-      <section className="mt-16 rounded-3xl bg-secondary p-8 md:p-12">
-        <h2 className="text-[26px] md:text-[32px]">Visit or get in touch</h2>
-        <p className="mt-3 text-[16px] text-[#c9c4bd]">
-          {HISAR_OFFICE.name}, {HISAR_OFFICE.address}
-        </p>
-        <p className="mt-1 text-[16px] text-[#c9c4bd]">{HISAR_OFFICE.hours}</p>
-        <div className="mt-6 flex flex-wrap gap-4">
-          <Link
-            href={contactHref('learning')}
-            className="rounded-md border-2 border-[#e4ded7] bg-[#e4ded7] px-6 py-3 text-[14px] font-semibold uppercase text-[#0E1016] transition-colors hover:bg-transparent hover:text-[#e4ded7]"
-          >
-            Send an enquiry
-          </Link>
-        </div>
-      </section>
-      </Reveal>
-      <section className="mt-12 rounded-3xl bg-secondary p-6 md:p-8">
-        <h2 className="text-[22px]">Find a course near you</h2>
-        <ul className="mt-4 space-y-2 text-[15px]">
-          <li>
-            <Link href="/learn/hisar" className="underline underline-offset-2">
-              Web development and coding courses in Hisar
-            </Link>
-          </li>
-          <li>
-            <Link href="/learn/haryana" className="underline underline-offset-2">
-              Learn web development from Hansi, Bhiwani, Rohtak and across Haryana
-            </Link>
-          </li>
-        </ul>
+            <div className={`${card} p-6 md:p-8`}>
+              <h2 className={`${display} text-[22px] md:text-[26px]`}>Not sure what to do next?</h2>
+              <p className="mt-4 text-[15px] leading-relaxed text-fg-soft">
+                Many people come after school or college without a clear path. You
+                do not need to decide before you talk to us. Come to a free first
+                class, sit with the mentors and ask every question. And if you have
+                started something and are finding it hard, we will help you work
+                out whether to change the pace or the direction. No pressure.
+              </p>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
-      <InnovaftBand className="mt-8" />
+      <section className={sectionGrid}>
+        <SectionLabel n="03" title="Questions" />
+        <Reveal>
+          <dl className="grid gap-5 sm:grid-cols-2">
+            {faqs.map((faq) => (
+              <div key={faq.q} className={`${card} p-6 md:p-7`}>
+                <dt className={`${display} text-[18px] md:text-[20px]`}>{faq.q}</dt>
+                <dd className="mt-3 text-[15px] leading-relaxed text-fg-soft">
+                  {faq.a}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+      </section>
+
+      <section className={sectionGrid}>
+        <SectionLabel n="04" title="Visit or get in touch" />
+        <Reveal>
+          <div className="grid gap-5 md:grid-cols-2">
+            <div className={`${card} flex flex-col p-6 md:p-8`}>
+              <p className="text-[16px] leading-relaxed text-fg-soft">
+                {HISAR_OFFICE.name}, {HISAR_OFFICE.address}
+              </p>
+              <p className="mt-1 text-[16px] text-fg-soft">{HISAR_OFFICE.hours}</p>
+              <div className="mt-auto flex flex-wrap gap-4 pt-8">
+                <Link
+                  href={contactHref('learning')}
+                  className="btn-fill rounded-full border border-fg bg-fg px-6 py-3 text-[14px] font-medium text-onfg"
+                >
+                  Send an enquiry
+                </Link>
+              </div>
+            </div>
+            <div className={`${card} p-6 md:p-8`}>
+              <h2 className={`${display} text-[22px] md:text-[26px]`}>Find a course near you</h2>
+              <ul className="mt-5 space-y-4 text-[15px]">
+                <li>
+                  <Link href="/learn/hisar" className="group inline-flex items-start gap-2">
+                    <span className="link-slide">Web development and coding courses in Hisar</span>
+                    <ArrowUpRight size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/learn/haryana" className="group inline-flex items-start gap-2">
+                    <span className="link-slide">Learn web development from Hansi, Bhiwani, Rohtak and across Haryana</span>
+                    <ArrowUpRight size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      <ProjectStrip title="Products I have built and teach from" categories={['Education']} />
+
+      <InnovaftBand className="mt-16" />
     </main>
   )
 }
