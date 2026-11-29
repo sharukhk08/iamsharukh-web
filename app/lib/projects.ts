@@ -14,6 +14,7 @@ export type Project = {
   slug: string
   name: string
   summary: string
+  category?: string
   technologies: string[]
   liveUrl?: string
   repoUrl?: string
@@ -121,6 +122,7 @@ export function getProjects(): Project[] {
       slug,
       name: meta.name,
       summary: meta.summary,
+      category: meta.category || undefined,
       technologies: (meta.technologies ?? '')
         .split(',')
         .map((t) => t.trim())
